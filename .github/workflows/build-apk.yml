@@ -34,7 +34,9 @@ jobs:
         run: |
           mkdir -p app/src/main/assets/www app/src/main/res/drawable
           cp index.html styles.css app.js manifest.webmanifest sw.js icon.svg app/src/main/assets/www/
+          test -s assets/atp-logo.jpg
           cp assets/atp-logo.jpg app/src/main/assets/www/atp-logo.jpg
+          test -s app/src/main/assets/www/atp-logo.jpg
           cp assets/atp-logo.jpg app/src/main/res/drawable/atp_logo.jpg
       - name: Build debug APK
         run: gradle assembleDebug
