@@ -11,7 +11,7 @@ on:
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icon.svg'
-      - 'assets/atp-logo.jpg'
+      - 'assets/**'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -30,14 +30,33 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Generate real ATP launcher icon resources
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          src = Image.open("assets/atp-launcher.jpg").convert("RGB")
+          # Legacy launcher icon: square artwork with a solid ATP green backing.
+          for density, size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
+              out = Image.new("RGB", (size,size), "#073B2A")
+              art = src.resize((size,size), Image.Resampling.LANCZOS)
+              out.paste(art, (0,0))
+              p=Path(f"app/src/main/res/mipmap-{density}/ic_launcher.png")
+              p.parent.mkdir(parents=True, exist_ok=True)
+              out.save(p, "PNG", optimize=True)
+          # Adaptive icon foreground with safe inset, on transparent pixels.
+          fg = Image.new("RGBA",(432,432),(0,0,0,0))
+          art = src.resize((324,324),Image.Resampling.LANCZOS).convert("RGBA")
+          fg.alpha_composite(art,((432-324)//2,(432-324)//2))
+          Path("app/src/main/res/drawable").mkdir(parents=True,exist_ok=True)
+          fg.save("app/src/main/res/drawable/atp_launcher_foreground.png", optimize=True)
+          PY
       - name: Bundle ATP marketplace into Android app
         run: |
-          mkdir -p app/src/main/assets/www app/src/main/res/drawable
+          mkdir -p app/src/main/assets/www
           cp index.html styles.css app.js manifest.webmanifest sw.js icon.svg app/src/main/assets/www/
-          test -s assets/atp-logo.jpg
-          cp assets/atp-logo.jpg app/src/main/assets/www/atp-logo.jpg
-          test -s app/src/main/assets/www/atp-logo.jpg
-          cp assets/atp-logo.jpg app/src/main/res/drawable/atp_logo.jpg
+          cp assets/atp-launcher.jpg app/src/main/assets/www/atp-logo.jpg
       - name: Build debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4

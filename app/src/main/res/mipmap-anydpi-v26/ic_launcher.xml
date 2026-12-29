@@ -1,8 +1,4 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/atp_icon_background" />
-    <foreground>
-        <inset
-            android:drawable="@drawable/atp_logo"
-            android:inset="12%" />
-    </foreground>
+    <foreground android:drawable="@drawable/atp_launcher_foreground" />
 </adaptive-icon>
