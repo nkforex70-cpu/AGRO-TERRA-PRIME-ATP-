@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.net.Uri;
 
 public class MainActivity extends Activity {
+    private static final String ATP_WEBSITE = "https://agro-terra-prime.pages.dev";
     private WebView webView;
 
     @Override
@@ -21,7 +22,7 @@ public class MainActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setAllowFileAccess(true);
+        settings.setAllowFileAccess(false);
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -37,8 +38,8 @@ public class MainActivity extends Activity {
             }
         });
 
-        // Load the marketplace bundled inside the APK; no hosted website is required.
-        webView.loadUrl("file:///android_asset/www/index.html");
+        // Always display the official live ATP corporate website, not the bundled demo marketplace.
+        webView.loadUrl(ATP_WEBSITE);
     }
 
     @Override
