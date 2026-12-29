@@ -5,6 +5,12 @@ on:
     branches: [ main ]
     paths:
       - 'app/**'
+      - 'index.html'
+      - 'styles.css'
+      - 'app.js'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'icon.svg'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -23,6 +29,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Bundle ATP marketplace into Android app
+        run: |
+          mkdir -p app/src/main/assets/www
+          cp index.html styles.css app.js manifest.webmanifest sw.js icon.svg app/src/main/assets/www/
       - name: Build debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
