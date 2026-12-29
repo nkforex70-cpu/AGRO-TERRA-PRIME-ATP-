@@ -10,8 +10,8 @@ import android.content.Intent;
 import android.net.Uri;
 
 public class MainActivity extends Activity {
-    // Official ATP corporate website. Keep this separate from the bundled marketplace demo.
-    private static final String ATP_WEBSITE = "https://agroterraprime.pages.dev";
+    // Official ATP corporate website (Cloudflare Pages).
+    private static final String ATP_WEBSITE = "https://agro-terra-prime.pages.dev";
     private WebView webView;
 
     @Override
@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        // Open the exact live ATP corporate website, not the separate bundled marketplace.
+        // Always load the live ATP corporate website, not the bundled marketplace demo.
         webView.loadUrl(ATP_WEBSITE);
     }
 
