@@ -1,0 +1,10 @@
+{
+  "name": "ATP Mobile — AGRO TERRA PRIME LTD",
+  "short_name": "ATP Mobile",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#103d2b",
+  "description": "Order agricultural products from AGRO TERRA PRIME LTD.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
